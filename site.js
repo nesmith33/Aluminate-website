@@ -1,7 +1,7 @@
 const pages={home:'Home',capabilities:'Capabilities',finishes:'Finishes',masterworks:'Masterworks',about:'About',contact:'Contact'};
 const page=document.body.dataset.page||'home';
-const header=`<header><a class="logo" href="/index.html"><img src="/logo-dark.png" alt="ALUMINATE" class="brand-logo"><span class="header-tagline">CREATIVE MASTERY.<br>ENGINEERED.</span></a><button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav>${Object.entries(pages).map(([k,v])=>`<a ${page===k?'aria-current="page"':''} href="/${k==='home'?'index':k}.html">${v}</a>`).join('')}<a class="btn" href="/contact.html">START A PROJECT ↗</a></nav></header>`;
-const footer=`<footer class="footer"><div><div class="footer-brand"><img src="/logo-dark.png" alt="ALUMINATE" class="brand-logo"></div></div><div><p>Explore</p>${Object.entries(pages).map(([k,v])=>`<a class="link" style="margin-right:15px" href="/${k==='home'?'index':k}.html">${v}</a>`).join('')}<a class="link" style="margin-right:15px" href="/industry-insights/">Industry Insights</a></div><div><p>Premium digitally printed beverage cans for ambitious brands.</p><p>© 2026 Aluminate LLC · Powered by Lagersmith</p></div></footer>`;
+const header=`<header><a class="logo" href="/"><img src="/logo-dark.png" alt="ALUMINATE" class="brand-logo"><span class="header-tagline">CREATIVE MASTERY.<br>ENGINEERED.</span></a><button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav>${Object.entries(pages).map(([k,v])=>`<a ${page===k?'aria-current="page"':''} href="/${k==='home'?'':k}">${v}</a>`).join('')}<a class="btn" href="/contact">START A PROJECT ↗</a></nav></header>`;
+const footer=`<footer class="footer"><div><div class="footer-brand"><img src="/logo-dark.png" alt="ALUMINATE" class="brand-logo"></div></div><div><p>Explore</p>${Object.entries(pages).map(([k,v])=>`<a class="link" style="margin-right:15px" href="/${k==='home'?'':k}">${v}</a>`).join('')}<a class="link" style="margin-right:15px" href="/industry-insights">Industry Insights</a></div><div><p>Premium digitally printed beverage cans for ambitious brands.</p><p>© 2026 Aluminate LLC · Powered by Lagersmith</p></div></footer>`;
 document.getElementById('header').innerHTML=header;document.getElementById('footer').innerHTML=footer;
 document.querySelector('.menu').addEventListener('click',e=>{let n=document.querySelector('nav');n.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',n.classList.contains('open'))});
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.07});document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
@@ -25,7 +25,7 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
   if (campaign.length) {
     for (const link of document.links) {
       if (link.origin !== location.origin || link.hasAttribute('download') ||
-          link.getAttribute('href').startsWith('#') || !/(\/|\.html)$/.test(link.pathname)) continue;
+          link.getAttribute('href').startsWith('#') || !["/","/capabilities","/finishes","/masterworks","/about","/contact","/industry-insights","/how-to-create-a-nutrition-facts-label-for-a-beverage","/choosing-the-right-aluminum-can-liner"].includes(link.pathname)) continue;
       const url = new URL(link.href);
       if (!keys.some(key => url.searchParams.has(key))) link.href = decorate(url);
     }
