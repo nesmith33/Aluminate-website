@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Thank you | Aluminate</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+main.receipt{background:radial-gradient(ellipse at 100% 0,#174755,transparent 60%),#09121b;color:white;text-align:center;padding:clamp(55px,9vw,130px) 6vw}
+.receipt h1{font:700 clamp(38px,6vw,84px)/1.04 Arial,sans-serif;letter-spacing:-.05em;margin:24px auto;max-width:17ch;text-transform:none}
+.receipt p{max-width:49ch;margin:20px auto;color:#d9e5eb;font:400 clamp(17px,2vw,21px)/1.5 Arial,sans-serif}
+.receipt a{display:block;width:fit-content;margin:24px auto;color:white;text-decoration:underline}
+#pricing{background:#9af4df;color:#08171b;border-radius:32px;padding:17px 26px;font:bold 16px Arial;text-decoration:none}
+#pricing:hover{background:white}
+</style></head>
+<body data-page="confirmation"><div id="header"></div>
+<main class="receipt">
+<svg width="58" height="58" viewBox="0 0 60 60" fill="none" stroke="#9af4df" stroke-width="3" aria-hidden="true"><circle cx="30" cy="30" r="28"/><path d="M16 30l10 10 18-21"/></svg>
+<h1>Thank you for reaching out!</h1>
+<p>We've received your inquiry. A member of our team will be in touch shortly to discuss your project.</p>
+<p>In the meantime, create a complimentary Lagersmith account to explore pricing and packaging options.</p>
+<a id="pricing" href="https://lagersmith.com/customer/account/create/">Create an Account &amp; View Pricing</a>
+<a id="back" href="/">Return to Aluminate</a>
+</main><div id="footer"></div>
+<script src="/site.js"></script>
+<script>
+const pricing = document.getElementById('pricing');
+window.dataLayer = window.dataLayer || [];
+pricing.addEventListener('click',()=>window.dataLayer.push({event:'aluminate_account_click',placement:'thank_you'}));
+(async()=>{
+  const key='aluminate.pending';
+  const raw=sessionStorage.getItem(key);
+  if(!raw || window.top!==window) return;
+  const {ref,time,query}=JSON.parse(raw);
+  if(!(Date.now()-time<1800000)) return;
+  const params=new URLSearchParams(query);
+  for(const link of [pricing,document.getElementById('back')]){
+    const url=new URL(link.href);
+    for(const [k,v] of params) if(/^(utm_(source|medium|campaign|content|term|id|source_platform)|gclid|gbraid|wbraid|gad_source|gad_campaignid)$/.test(k) && v.length<=512 && !/@/.test(v)) url.searchParams.set(k,v);
+    link.href=url.href;
+  }
+  for(const delay of [0,1500,3500]){
+    await new Promise(resolve=>setTimeout(resolve,delay));
+    const result=await fetch('/api/verify-inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref})});
+    if(!result.ok || sessionStorage.getItem(key)!==raw) return;
+    if((await result.json()).verified===true){
+      sessionStorage.removeItem(key);
+      const used='aluminate.used.'+ref;
+      if(localStorage.getItem(used)) return;
+      localStorage.setItem(used,'1');
+      window.dataLayer.push({event:'aluminate_inquiry_success',form_id:'KsXZgMgdK0fq60jqeZfX'});
+      return;
+    }
+  }
+})().catch(()=>{});
+</script></body></html>
