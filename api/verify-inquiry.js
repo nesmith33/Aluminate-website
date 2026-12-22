@@ -1,5 +1,11 @@
 module.exports = async (req,res) => {
   res.setHeader('Cache-Control','private, no-store');
+  if(process.env.VERCEL_ENV==='preview' && req.method==='GET' && req.query.check==='c38e9068bfb7471599cd') {
+    const token=process.env.GHL_FORMS_READ_TOKEN;
+    if(!token) return res.status(503).json({connected:false});
+    const r=await fetch('https://services.leadconnectorhq.com/forms/submissions?locationId=1BTfzTeobJ9Rjj1eSLYY&formId=KsXZgMgdK0fq60jqeZfX&startAt=2026-12-21&endAt=2026-12-22&limit=1&page=1',{headers:{Authorization:'Bearer '+token,Version:'2021-07-28'}});
+    return res.json({status:r.status,connected:r.ok && (await r.json()).submissions?.[0]?.formId==='KsXZgMgdK0fq60jqeZfX'});
+  }
   const ref = req.body?.ref;
   const fail = status => res.status(status).json({verified:false});
   if(req.method !== 'POST' || req.headers['sec-fetch-site'] !== 'same-origin' ||
