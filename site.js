@@ -37,20 +37,7 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
         frame.loading = "eager";
         frame.src = decorate(widget);
       }
-      let recorded = false;
-      window.addEventListener('message', event => {
-        if (recorded || event.origin !== widget.origin || event.source !== frame.contentWindow) return;
-        let data = event.data;
-        if (typeof data === 'string') {
-          try { data = JSON.parse(data); } catch { return; }
-        }
-        if (!data || data.success === false || data.error || (data.formId && data.formId !== formId)) return;
-        const type = Array.isArray(data) ? data[0] : data.type || data.event;
-        // Require an explicit completion. Never count clicks, resize or sticky-contact updates.
-        if (!['form-submitted','ghl-form-submit','ghl_form_submit'].includes(type)) return;
-        recorded = true;
-        layer.push({event:'aluminate_inquiry_success', form_id:formId});
-      });
+      // Only the confirmation page verifies and records completed inquiries.
     }
   }
   // Preview builds retain local dataLayer events without activating production tags.
