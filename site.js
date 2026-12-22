@@ -31,6 +31,16 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
     }
   }
   if (frame) {
+    if (!query.has('inquiry_ref')) {
+      try {
+  const url = new URL(location.href);
+  const ref = crypto.randomUUID();
+  url.searchParams.set('inquiry_ref',ref);
+  sessionStorage.setItem('aluminate.pending', JSON.stringify({ref,time:Date.now(),query:url.search}));
+  history.replaceState(history.state,'',url);
+} catch {}
+
+    }
     const widget = new URL(frame.src);
     if (widget.origin === 'https://api.leadconnectorhq.com' && widget.pathname === '/widget/form/' + formId) {
       if (campaign.length) {
