@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Aluminate QA · Mobile layout</title><style>body{display:flex;gap:20px;font:16px sans-serif}iframe{border:1px solid #aaa}pre{white-space:pre-wrap}</style><iframe width="390" height="760" title="Mobile layout"></iframe><main><h1>390 × 760 · QA only</h1><p>Chrome responsive layout</p><pre></pre></main><script>
+const frame=document.querySelector("iframe"),out=document.querySelector("pre"),q=new URLSearchParams(location.search);
+if(q.has("gtm_debug")&&q.get("utm_campaign")==="phase2_validation"){
+ q.set("utm_content","mobile_layout");
+ frame.src="/?"+q;
+ let seen=new WeakSet();
+ function read(){const w=frame.contentWindow;for(const v of w.dataLayer||[]){if(!v||!['aluminate_contact_click','aluminate_form_visible','aluminate_inquiry_success','generate_lead'].includes(v.event)||seen.has(v))continue;seen.add(v);out.textContent+=[v.event,v.cta_action,v.cta_placement].join(" ")+"\n"}}
+ frame.addEventListener('load',()=>{frame.contentWindow.addEventListener("pagehide",read);read()});setInterval(read,200)
+}
+</script>
