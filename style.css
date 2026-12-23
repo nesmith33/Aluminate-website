@@ -15,7 +15,7 @@ header .header-tagline{display:block;border-left:1px solid #8296a6;padding-left:
 @media(max-width:420px){header .brand-logo{width:93px;height:43px}header .header-tagline{font-size:7px!important;letter-spacing:.5px!important}header .logo{gap:8px}}
 
 /* v1.4 approved homepage sections */
-.hero-v14{position:relative;display:flex;align-items:center;min-height:clamp(650px,52vw,850px);padding:80px 5vw;background:#09111b url('hero-v14.jpg') center center/cover no-repeat;isolation:isolate}
+.hero-v14{position:relative;display:flex;align-items:center;min-height:clamp(650px,52vw,850px);padding:80px 5vw;background:#09111b url('/hero-phase-a.webp') center center/cover no-repeat;isolation:isolate}
 .hero-v14 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,10,17,.96) 0%,rgba(4,10,17,.86) 23%,rgba(4,10,17,.42) 43%,transparent 67%);z-index:-1}
 .hero-v14 .hero-copy{max-width:480px;position:relative;z-index:1}.hero-v14 h1{font-size:clamp(48px,5.4vw,82px);margin:18px 0}.hero-v14 p{max-width:410px;color:#f0f5f9;line-height:1.55;text-shadow:0 2px 12px #000b}.hero-v14 .eyebrow{color:#83c9ff}.hero-v14 .hero-artline{position:absolute;right:4%;top:13%;color:white;z-index:1}.hero-v14 .actions{gap:10px}.hero-v14 .btn{padding:14px 19px}
 .feel-v14{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(530px,43vw,760px);background:#08131e url('north-ridge-v14.jpg') center center/cover no-repeat;padding:90px 5vw}.feel-v14 .feel-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,12,21,.88),rgba(5,12,21,.63) 32%,transparent 62%)}.feel-v14 .feel-copy{max-width:490px}.feel-v14 h2{color:#fff}.feel-v14 p{color:#e3edf6;max-width:450px}.feel-v14 .eyebrow,.feel-v14 .link{color:#83c9ff}.feel-v14 .link{display:inline-block;margin-top:16px}
@@ -105,3 +105,11 @@ header nav .btn:hover,header nav .btn:focus-visible{background:#a9dfff!important
 .about-cycle-visual{width:100%;min-height:390px;background:#061724 url('about-sustainability-cycle.jpg') center/contain no-repeat}
 @media(max-width:900px){.about-hero-v111{padding-right:5%;}.about-hero-v111 h1{font-size:clamp(26px,5.2vw,46px)}.about-growth-unified,.about-cycle-visual{min-height:270px}}
 @media(max-width:520px){.about-hero-v111 h1{font-size:clamp(21px,5.4vw,30px)}.about-hero-v111 .about-hero-photo{opacity:.55}.about-growth-unified,.about-cycle-visual{min-height:200px}}
+
+.phase-resources{background:#0b1926;color:#f4f8fe;padding:32px 6vw;text-align:center;font-size:1.1rem;line-height:1.7}
+.phase-resources a,.print-guide a:not(.btn){color:#93d0ff;text-decoration:underline;text-underline-offset:.2em}
+.print-guide{max-width:820px;margin:auto;padding:64px 6vw 90px;color:#f4f8fe;background:#0a1017;box-sizing:content-box}
+.print-guide h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.07;margin:28px 0}
+.print-guide h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;margin:2em 0 .6em}
+.print-guide p{font-size:1.13rem;line-height:1.7;color:#d5e2ee;margin:1em 0}
+.print-guide .btn{margin-top:1.3rem}

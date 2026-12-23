@@ -48,7 +48,7 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
   if (campaign.length) {
     for (const link of document.links) {
       if (link.origin !== location.origin || link.hasAttribute('download') ||
-          link.getAttribute('href').startsWith('#') || !["/","/capabilities","/finishes","/masterworks","/about","/contact","/industry-insights","/how-to-create-a-nutrition-facts-label-for-a-beverage","/choosing-the-right-aluminum-can-liner"].includes(link.pathname)) continue;
+          link.getAttribute('href').startsWith('#') || !["/","/capabilities","/finishes","/masterworks","/about","/contact","/industry-insights","/how-to-create-a-nutrition-facts-label-for-a-beverage","/choosing-the-right-aluminum-can-liner","/how-to-print-beverage-can-designs"].includes(link.pathname)) continue;
       const url = new URL(link.href);
       if (!keys.some(key => url.searchParams.has(key))) link.href = decorate(url);
     }
