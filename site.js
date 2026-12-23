@@ -11,6 +11,29 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
   const formId = 'KsXZgMgdK0fq60jqeZfX';
   const frame = document.getElementById('inline-' + formId);
   const layer = window.dataLayer = window.dataLayer || [];
+  // Engagement only. Never emit form_start or a lead from a click or visibility.
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.origin !== location.origin || link.pathname !== '/contact' ||
+        link.hasAttribute('download')) return;
+    const label = link.textContent.trim().toUpperCase();
+    const action = label.startsWith('REQUEST SAMPLES / QUOTE') ? 'samples_or_quote'
+      : label.startsWith('REQUEST SAMPLES') ? 'samples'
+      : label.startsWith('START') ? 'start_project' : 'contact';
+    const placement = link.closest('header') ? 'header'
+      : link.closest('footer') ? 'footer' : 'body';
+    layer.push({event:'aluminate_contact_click', cta_action:action, cta_placement:placement});
+  }, true);
+
+  if (frame) {
+    const visibility = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting && entry.intersectionRect.height > 0)) return;
+      visibility.disconnect();
+      layer.push({event:'aluminate_form_visible'});
+    });
+    visibility.observe(frame);
+  }
+
   const keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term',
     'utm_id','utm_source_platform','gclid','gbraid','wbraid','gad_source','gad_campaignid'];
   const query = new URLSearchParams(location.search);
