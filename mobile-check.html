@@ -1,0 +1,11 @@
+<!doctype html><meta name="robots" content="noindex"><title>Mobile review</title><style>body{margin:0;font:13px Arial;background:#eee}iframe{border:none}pre{position:fixed;left:445px;top:0;white-space:pre-wrap;max-width:850px}</style><iframe></iframe><pre>Loading</pre><script>
+const a=document.querySelector('iframe'),p=document.querySelector('pre'),params=new URLSearchParams(location.search),width=Number(params.get("w"))||390,path=params.get("p")||"";
+a.width=width;a.height=width===375?812:844;
+const pages=['','capabilities','masterworks','contact','finishes','industry-insights','how-to-print-beverage-can-designs','about','how-to-create-a-nutrition-facts-label-for-a-beverage','choosing-the-right-aluminum-can-liner'];
+function audit(){
+let d=a.contentDocument,w=a.contentWindow,h=d.querySelector('h1'),t=w.performance.getEntriesByType('navigation')[0],resources=w.performance.getEntriesByType('resource'),hero=resources.find(r=>r.name.includes('hero-phase')),rect=e=>{let b=e.getBoundingClientRect();return [b.left,b.top,b.width,b.height].map(Math.round)};
+if(!h)return;
+p.textContent=JSON.stringify({width:w.innerWidth,scroll:d.documentElement.scrollWidth,heading:rect(h),over:h.scrollWidth-h.clientWidth,overflow:[...d.querySelectorAll('h1,h2,p,a,img,button,iframe')].filter(e=>e.getBoundingClientRect().right>w.innerWidth+1&&e.clientWidth).map(e=>e.tagName+' '+e.innerText.slice(0,23)).slice(0,5),menu:rect(d.querySelector('button.menu')),frame:d.querySelector('iframe')&&rect(d.querySelector('iframe')),load:Math.round(t.loadEventEnd),hero:hero&&[hero.transferSize,hero.decodedBodySize,Math.round(hero.responseEnd)],bytes:resources.reduce((s,r)=>s+r.transferSize,0),assets:resources.filter(r=>r.name.includes('-a1.webp')).map(r=>[r.name.split('/').pop(),r.decodedBodySize]),images:[...d.images].filter(x=>x.complete&&!x.naturalWidth).length},null,1)}
+a.onload=()=>{audit();setInterval(audit,500)};
+if(pages.includes(path))a.src='/'+path;
+</script>
