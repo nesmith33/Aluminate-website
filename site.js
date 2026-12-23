@@ -89,8 +89,8 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
       for (const sheet of document.styleSheets) {
         if (sheet.href !== location.origin + '/style.css') continue;
         for (const rule of sheet.cssRules) {
-          if (rule instanceof CSSMediaRule && /^\\(max-width:\\s*\\d+px\\)$/.test(rule.conditionText) &&
-              Number(rule.conditionText.match(/\\d+/)[0]) >= 390) rule.media.mediaText='all';
+          if (rule instanceof CSSMediaRule && rule.conditionText.startsWith('(max-width:') &&
+              parseInt(rule.conditionText.split(':')[1],10) >= 390) rule.media.mediaText='all';
         }
       }
     };
