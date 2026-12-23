@@ -80,6 +80,23 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
   if (query.has('gtm_debug') && query.get('utm_campaign')==='phase2_validation') sessionStorage.setItem('phase2Debug','yes');
   if (sessionStorage.getItem('phase2Debug')!=='yes' ||
       document.querySelector('script[src*="googletagmanager.com/gtm.js?id=' + id + '"]')) return;
+  // Opt-in QA only: keep the real page, GTM and form in the top-level document.
+  if (query.get('utm_content') === 'narrow390' && window === window.top) {
+    const narrow = () => {
+      if (innerWidth <= 420) return;
+      document.documentElement.style.cssText = 'width:390px;max-width:390px;overflow-x:hidden';
+      document.body.style.cssText += ';width:390px;max-width:390px;';
+      for (const sheet of document.styleSheets) {
+        if (sheet.href !== location.origin + '/style.css') continue;
+        for (const rule of sheet.cssRules) {
+          if (rule instanceof CSSMediaRule && /^\\(max-width:\\s*\\d+px\\)$/.test(rule.conditionText) &&
+              Number(rule.conditionText.match(/\\d+/)[0]) >= 390) rule.media.mediaText='all';
+        }
+      }
+    };
+    if (window.opener) window.resizeTo(390+outerWidth-innerWidth,760+outerHeight-innerHeight);
+    setTimeout(narrow,300);
+  }
   layer.push({'gtm.start':Date.now(), event:'gtm.js'});
   const tag = document.createElement('script');
   tag.async = true;
