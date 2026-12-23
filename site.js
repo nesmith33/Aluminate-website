@@ -70,6 +70,29 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
         frame.loading = "eager";
         frame.src = decorate(widget);
       }
+      // HighLevel reports the first edit without sending any field values.
+      let started = false, attempts = 0;
+      function ready() {
+        if (!started) frame.contentWindow?.postMessage('aluminate:ready', widget.origin);
+      }
+      const retry = setInterval(() => {
+        ready();
+        if (++attempts >= 120) clearInterval(retry);
+      }, 500);
+      function onStart(event) {
+        if (started || event.source !== frame.contentWindow ||
+            event.origin !== widget.origin || event.data !== 'aluminate:start') return;
+        started = true;
+        clearInterval(retry);
+        frame.removeEventListener('load', ready);
+        document.removeEventListener('visibilitychange', ready);
+        window.removeEventListener('message', onStart);
+        layer.push({event:'aluminate_form_start'});
+      }
+      window.addEventListener('message', onStart);
+      frame.addEventListener('load', ready);
+      document.addEventListener('visibilitychange', ready);
+      ready();
       // Only the confirmation page verifies and records completed inquiries.
     }
   }
