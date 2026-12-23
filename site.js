@@ -75,7 +75,10 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
   }
   // Preview builds retain local dataLayer events without activating production tags.
   const id = 'GTM-P35FP986';
-  if (!['www.aluminatecans.com','aluminatecans.com'].includes(location.hostname) ||
+  // QA branch only. Require a tagged Tag Assistant session on this project's preview.
+  if (!/^aluminate-website-[a-z0-9]+-island-hour\.vercel\.app$/.test(location.hostname)) return;
+  if (query.has('gtm_debug') && query.get('utm_campaign')==='phase2_validation') sessionStorage.setItem('phase2Debug','yes');
+  if (sessionStorage.getItem('phase2Debug')!=='yes' ||
       document.querySelector('script[src*="googletagmanager.com/gtm.js?id=' + id + '"]')) return;
   layer.push({'gtm.start':Date.now(), event:'gtm.js'});
   const tag = document.createElement('script');
