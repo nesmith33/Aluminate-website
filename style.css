@@ -47,7 +47,7 @@ header nav .btn:hover,header nav .btn:focus-visible{background:#a9dfff!important
 .hero-v14 .hero-artline{font-size:clamp(23px,3vw,46px)!important}
 .grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px}
 .cap-summary-grid .tile{padding:22px 17px}.cap-summary-grid .tile b{font-size:17px}.cap-summary-grid .tile p{font-size:13px}
-.portfolio-hero{background:linear-gradient(90deg,#061522ee,#06152299),url('cap-surface.jpg') center/cover}
+.portfolio-hero{background:linear-gradient(90deg,#061522ee,#06152299),url('cap-surface-a1.webp') center/cover}
 .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
 .portfolio-card{background:#0b1c2b;border:1px solid #284456;border-radius:9px;overflow:hidden}
 .portfolio-image{position:relative;aspect-ratio:1.48;overflow:hidden;background:#061522}
@@ -97,12 +97,12 @@ header nav .btn:hover,header nav .btn:focus-visible{background:#a9dfff!important
 
 /* About page corrections: live HTML hero copy, single-image illustrations */
 .about-hero-v111{padding-right:20%;min-height:540px}
-.about-hero-v111 .about-hero-photo{background-image:url('about-retail-revised.jpg');background-size:auto 100%;background-position:right center;background-repeat:no-repeat;background-color:#041321}
+.about-hero-v111 .about-hero-photo{background-image:url('about-retail-revised-a1.webp');background-size:auto 100%;background-position:right center;background-repeat:no-repeat;background-color:#041321}
 .about-hero-v111:before{background:linear-gradient(90deg,#041321 0%,#041321 28%,#041321ed 40%,#04132166 64%,transparent 82%)}
 .about-hero-v111 h1{max-width:none;font-size:clamp(34px,4.1vw,65px);line-height:1.09;letter-spacing:-.035em;white-space:nowrap}
 .about-hero-v111 h1 span,.about-hero-v111 h1 em{white-space:nowrap}
-.about-growth-unified{width:100%;min-height:390px;background:#061724 url('about-growth-unified.jpg') center/contain no-repeat}
-.about-cycle-visual{width:100%;min-height:390px;background:#061724 url('about-sustainability-cycle.jpg') center/contain no-repeat}
+.about-growth-unified{width:100%;min-height:390px;background:#061724 url('about-growth-unified-a1.webp') center/contain no-repeat}
+.about-cycle-visual{width:100%;min-height:390px;background:#061724 url('about-sustainability-cycle-a1.webp') center/contain no-repeat}
 @media(max-width:900px){.about-hero-v111{padding-right:5%;}.about-hero-v111 h1{font-size:clamp(26px,5.2vw,46px)}.about-growth-unified,.about-cycle-visual{min-height:270px}}
 @media(max-width:520px){.about-hero-v111 h1{font-size:clamp(21px,5.4vw,30px)}.about-hero-v111 .about-hero-photo{opacity:.55}.about-growth-unified,.about-cycle-visual{min-height:200px}}
 
@@ -113,3 +113,28 @@ header nav .btn:hover,header nav .btn:focus-visible{background:#a9dfff!important
 .print-guide h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;margin:2em 0 .6em}
 .print-guide p{font-size:1.13rem;line-height:1.7;color:#d5e2ee;margin:1em 0}
 .print-guide .btn{margin-top:1.3rem}
+
+/* Mobile navigation and commercial pages */
+@media (max-width:850px){
+  header .menu{min-width:44px;min-height:44px;padding:0;line-height:1}
+  header nav a{display:flex;align-items:center;min-height:44px}
+  header nav.open{max-height:calc(100vh - 68px);overflow-y:auto}
+  .footer{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+  .footer>div{min-width:0}
+  .footer>div:nth-child(2){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+  .footer>div:nth-child(2)>p{grid-column:1/-1;margin:0 0 8px}
+  .footer a.link{display:flex;align-items:center;min-height:44px;margin:0!important;font-size:14px;line-height:1.35}
+  .footer p{white-space:normal;overflow-wrap:anywhere}
+  .about-hero-v111 h1,.about-hero-v111 h1 span,.about-hero-v111 h1 em{white-space:normal;text-wrap:balance}
+  .subhero.about-hero-v111 h1{font-size:clamp(29px,8.2vw,45px)!important;line-height:1.13}
+  body[data-page="finishes"] .fhero{box-shadow:inset 0 0 0 100vmax rgba(1,12,23,.46)}
+  body[data-page="finishes"] .fhero-copy p{opacity:1;color:#fff;text-shadow:0 1px 3px #061522}
+  body[data-page="contact"] main>.subhero{padding:48px 6vw 24px}
+  body[data-page="contact"] .subhero+.section{padding-top:12px}
+}
+@media(max-width:360px){
+  .subhero h1,.c-hero h1,.fhero h1{font-size:clamp(33px,10.6vw,38px)!important}
+  .hero-v14 h1{font-size:11vw}
+  .print-guide h1{font-size:10vw}
+  header .header-tagline{display:none}
+}
