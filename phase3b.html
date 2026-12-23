@@ -16,7 +16,11 @@ window.addEventListener('message',e=>{
  if(e.source!==f.contentWindow || e.origin!==o || e.data!=='aluminate:qa:start'||started)return;
  started=true;dataLayer.push({event:'aluminate_form_start'});document.querySelector('output').textContent='Starts: '+dataLayer.length;
 });
-f.onload=()=>f.contentWindow.postMessage('aluminate:qa:ready',o);
+function ready(){f.contentWindow.postMessage('aluminate:qa:ready',o)}
+f.addEventListener('load',ready);
+let tries=0;
+const timer=setInterval(()=>{if(started||++tries>120)clearInterval(timer);else ready()},500);
+document.addEventListener('visibilitychange',ready);
 document.querySelector('#narrow').onclick=()=>{f.style.maxWidth=f.style.maxWidth?'':'390px'};
 if(location.hostname.endsWith('-island-hour.vercel.app')) f.src=o+'/widget/form/gfA8wBwA18lWlN9RJ3Hj?utm_source=internal_qa&utm_medium=test&utm_campaign=phase3b';
 </script><script src="https://link.msgsndr.com/js/form_embed.js"></script></body></html>
