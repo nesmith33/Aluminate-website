@@ -11,10 +11,20 @@ try {
 <script>
 const f=document.querySelector('#inline-gfA8wBwA18lWlN9RJ3Hj'), o='https://api.leadconnectorhq.com';
 let started=false;
-window.dataLayer=[];
+window.dataLayer=window.dataLayer||[];
+const params=new URLSearchParams(location.search);
+if(/^aluminate-website-[a-z0-9]+-island-hour\.vercel\.app$/.test(location.hostname) &&
+ params.has('gtm_debug') && params.get('utm_source')==='internal_qa' &&
+ params.get('utm_campaign')==='phase3b' && window===window.top){
+ dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+ const script=document.createElement('script');
+ script.async=true;
+ script.src='https://www.googletagmanager.com/gtm.js?id=GTM-P35FP986';
+ document.head.appendChild(script);
+}
 window.addEventListener('message',e=>{
  if(e.source!==f.contentWindow || e.origin!==o || e.data!=='aluminate:qa:start'||started)return;
- started=true;dataLayer.push({event:'aluminate_form_start'});document.querySelector('output').textContent='Starts: '+dataLayer.length;
+ started=true;dataLayer.push({event:'aluminate_form_start'});document.querySelector('output').textContent='Starts: '+dataLayer.filter(item=>item.event==='aluminate_form_start').length;
 });
 function ready(){f.contentWindow.postMessage('aluminate:qa:ready',o)}
 f.addEventListener('load',ready);
